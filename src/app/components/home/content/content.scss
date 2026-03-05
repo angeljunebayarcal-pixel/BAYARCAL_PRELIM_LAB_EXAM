@@ -1,0 +1,17 @@
+$sidebar-width: 260px;
+$topbar-height: 70px;
+
+.content {
+  position: fixed;
+
+  top: $topbar-height;       
+  left: $sidebar-width;      
+
+  width: calc(100% - #{$sidebar-width});
+  height: calc(100vh - #{$topbar-height});
+
+  padding: 2rem 2.5rem;
+  background: #f8f9fc; 
+
+  overflow-y: auto; 
+}

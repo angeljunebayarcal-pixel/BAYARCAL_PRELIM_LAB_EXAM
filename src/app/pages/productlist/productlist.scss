@@ -1,0 +1,143 @@
+.products-container {
+  padding: 30px;
+
+  h2 {
+    margin-bottom: 25px;
+    color: #333;
+    font-size: 2rem;      
+    font-weight: bold;    
+    text-align: left;     
+    text-transform: uppercase; 
+  }
+
+  display: flex;          
+  flex-direction: column; 
+  align-items: flex-start; 
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 25px;
+
+  max-width: 1200px; 
+  width: 100%;
+}
+
+.product-card {
+  border: 1px solid #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+  transition: transform 0.3s, box-shadow 0.3s;
+  min-height: 400px; 
+
+  &:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15); 
+  }
+  
+  img {
+    width: 100%;
+    height: 220px; 
+    object-fit: cover;
+  }
+  
+  .product-info {
+    padding: 20px;
+
+    h3 {
+      margin: 0 0 12px;
+      font-size: 1.3rem;
+      color: #222;
+    }
+
+    .description {
+      color: #666;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      height: 50px; 
+      overflow: hidden;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #e44d26;
+      font-size: 1.15rem;
+      margin-bottom: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #e44d26;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+
+      &:hover { 
+        background: #d33a1b; 
+      }
+    }
+  }
+}
+
+  .search-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 25px;
+
+  .search-input {
+    width: 100%;
+    padding: 12px 15px 12px 40px; 
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.2s;
+
+    &:focus {
+      border-color: #e44d26;
+      box-shadow: 0 0 5px rgba(228, 77, 38, 0.3);
+    }
+
+    &::placeholder {
+      color: #aaa;
+    }
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    color: #999;
+    pointer-events: none; 
+  }
+}
+
+.swal-custom {
+  border-radius: 15px;
+  font-family: 'Arial', sans-serif;
+
+  .swal2-title {
+    color: #e44d26;
+  }
+
+  .swal2-confirm {
+    background-color: #e44d26 !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+  }
+
+  .swal2-cancel {
+    background-color: #ccc !important;
+    color: #333 !important;
+    border-radius: 8px !important;
+  }
+}

@@ -1,0 +1,33 @@
+<div class="history-container">
+  <h2>Order History</h2>
+
+  <div class="history-list" *ngIf="orders.length > 0; else emptyHistory">
+    <div class="history-card" *ngFor="let order of orders">
+      <div class="history-header">
+        <span class="order-id">Order #{{order.id}}</span>
+        <span class="order-date">{{order.date}}</span>
+      </div>
+
+      <div class="history-body">
+        <div class="items-list">
+          <strong>Items:</strong>
+          <div *ngFor="let item of order.items" class="order-item">
+            <img [src]="item.image" alt="{{ item.name }}" class="order-item-image">
+            <span>{{ item.name }}</span>
+          </div>
+        </div>
+        <p class="total"><strong>Total:</strong> ₱{{order.total}}</p>
+      </div>
+
+      <div class="history-footer">
+        <span class="status" [class]="order.status.toLowerCase()">{{order.status}}</span>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #emptyHistory>
+    <div class="empty-message">
+      <p>Your order history is empty. Start placing some delicious orders!</p>
+    </div>
+  </ng-template>
+</div>

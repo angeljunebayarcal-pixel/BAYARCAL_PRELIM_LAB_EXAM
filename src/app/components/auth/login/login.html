@@ -1,0 +1,52 @@
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <div class="logo">🍔</div>
+
+    <h2>Foodie</h2>
+    <p class="subtitle">Login to order your favorite meals</p>
+
+    <form (ngSubmit)="login()" #loginForm="ngForm">
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          [(ngModel)]="email"
+          required
+          #emailInput="ngModel"
+        />
+        <small class="error" *ngIf="emailInput.invalid && emailInput.touched">
+          Please enter a valid email
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+          minlength="3"
+          #passwordInput="ngModel"
+        />
+        <small class="error" *ngIf="passwordInput.invalid && passwordInput.touched">
+          Password must be at least 3 characters
+        </small>
+      </div>
+
+      <button
+        type="submit"
+        class="login-btn"
+        [disabled]="loading || loginForm.invalid"
+      >
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+
+    </form>
+  </div>
+</div>

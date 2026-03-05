@@ -1,0 +1,27 @@
+<div class="products-container">
+  <h2>Foodie Menu</h2>
+
+  <div class="search-wrapper">
+  <input
+    type="text"
+    placeholder="Search for a product..."
+    [(ngModel)]="searchTerm"
+    (input)="filterProducts()"
+    class="search-input"
+  />
+  <span class="search-icon">🔍</span>
+</div>
+
+
+  <div class="product-grid">
+    <div class="product-card" *ngFor="let product of filteredProducts">
+      <img [src]="product.img" [alt]="product.name">
+      <div class="product-info">
+        <h3>{{ product.name }}</h3>
+        <p class="description">{{ product.description }}</p>
+        <p class="price">₱{{ product.price }}</p>
+        <button (click)="addToOrder(product)">Add to Order</button>
+      </div>
+    </div>
+  </div>
+</div>

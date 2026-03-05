@@ -1,0 +1,26 @@
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="logo">
+      🍔 Foodie
+    </div>
+  </div>
+
+  <div class="topbar-right">
+    <div class="user-profile">
+      <img src="https://static.vecteezy.com/system/resources/previews/005/544/718/non_2x/profile-icon-design-free-vector.jpg" alt="User Avatar" />
+      <span>Charley</span>
+      <button class="logout-btn" (click)="confirmLogout()">Logout</button>
+    </div>
+  </div>
+</header>
+
+<div class="logout-modal" *ngIf="showLogoutModal">
+  <div class="modal-content">
+    <h2>Confirm Logout</h2>
+    <p>Are you sure you want to log out?</p>
+    <div class="modal-actions">
+      <button (click)="logout()">Yes, Logout</button>
+      <button (click)="cancelLogout()">Cancel</button>
+    </div>
+  </div>
+</div>

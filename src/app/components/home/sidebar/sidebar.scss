@@ -1,0 +1,64 @@
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background: linear-gradient(180deg, #ffffff, #fff7ef);
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  font-family: 'Poppins', sans-serif;
+  position: fixed;
+  left: 0;
+  top: 70px; 
+  transition: 0.3s ease;
+
+  .sidebar-header {
+    margin-bottom: 2rem;
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #ff7a18;
+    }
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.8rem 1rem;
+      border-radius: 14px;
+      text-decoration: none;
+      color: #555;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+
+      .icon {
+        font-size: 1.2rem;
+      }
+
+      .label {
+        font-size: 0.95rem;
+      }
+
+      &:hover {
+        background: linear-gradient(90deg, #ff7a18, #ffb347);
+        color: #fff;
+        transform: translateX(6px);
+        box-shadow: 0 4px 12px rgba(255, 122, 24, 0.3);
+      }
+
+      &.active {
+        background: linear-gradient(90deg, #ff7a18, #ffb347);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(255, 122, 24, 0.3);
+      }
+    }
+  }
+}
