@@ -15,6 +15,11 @@ import Swal from 'sweetalert2';
 })
 export class Productlist {
 
+  newProduct: any = {
+  name: '',
+  price: '',
+  img: ''
+};
    searchTerm: string = '';
 
   products = [
@@ -154,4 +159,37 @@ export class Productlist {
       product.name.toLowerCase().includes(term)
     );
   }
+
+  addNewProduct() {
+
+  if (!this.newProduct.name || !this.newProduct.price || !this.newProduct.img) {
+    Swal.fire({
+      icon: 'warning',
+      title: 'Missing fields',
+      text: 'Please fill all product fields.'
+    });
+    return;
+  }
+
+  const product = {
+    name: this.newProduct.name,
+    price: this.newProduct.price,
+    img: this.newProduct.img,
+    description: 'Newly added product 🍽️'
+  };
+
+  this.products.push(product);
+  this.filteredProducts = [...this.products];
+
+  this.newProduct = { name: '', price: '', img: '' };
+
+  Swal.fire({
+    icon: 'success',
+    title: 'Product Added!',
+    timer: 1200,
+    showConfirmButton: false
+  });
+
 }
+}
+

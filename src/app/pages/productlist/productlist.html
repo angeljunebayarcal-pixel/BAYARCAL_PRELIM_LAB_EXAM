@@ -2,6 +2,15 @@
   <h2>Foodie Menu</h2>
 
   <div class="search-wrapper">
+    <div class="add-product-box">
+  <h4>Add Product</h4>
+
+  <input type="text" placeholder="Name" [(ngModel)]="newProduct.name">
+  <input type="number" placeholder="Price" [(ngModel)]="newProduct.price">
+  <input type="text" placeholder="Image URL" [(ngModel)]="newProduct.img">
+
+  <button (click)="addNewProduct()">Add</button>
+</div>
   <input
     type="text"
     placeholder="Search for a product..."
